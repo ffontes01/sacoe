@@ -20,7 +20,7 @@ export default function Navbar({ paginaAtual = 'inicio' }) {
   return (
     <nav className={styles.navbar} aria-label="Navegação principal">
       <a href="/" className={styles.logo} aria-label="Olé Sacolé — página inicial">
-        <img src="/logo.svg" alt="Olé Sacolé" className={styles.logoImg} />
+        <img src="/logo-selo.svg" alt="Olé Sacolé" className={styles.logoImg} />
       </a>
 
       <ul className={`${styles.navLinks} ${menuAberto ? styles.navLinksAberto : ''}`} id="menu-principal">

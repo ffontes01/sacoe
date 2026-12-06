@@ -47,6 +47,9 @@
   /* 'clip' (e não 'hidden') para não quebrar a navbar sticky */
   overflow-x: clip;
   --verde-whats: #168a46;
+  /* Navbar: laranja apricot */
+  --apricot: #ffb27f;
+  --apricot-2: #ffc49c;
   --vermelho-ifood: #d91c2a;
   /* Gradiente azul ~20% mais claro (cada parada misturada com 20% de branco)
      em relação à paleta original navy → mar. */
@@ -71,9 +74,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 32px;
-  /* Verde oliva — mesmas paradas e direção (diagonal) do gradiente do logo. */
-  background: linear-gradient(135deg, #7E9852 0%, #9BB568 100%);
-  box-shadow: 0 4px 20px rgba(60, 80, 30, 0.35);
+  /* Laranja apricot (#FFB27F), na mesma diagonal do logo */
+  background: linear-gradient(135deg, var(--apricot) 0%, var(--apricot-2) 100%);
+  box-shadow: 0 4px 20px rgba(150, 70, 20, 0.28);
 }
 
 .logo {
@@ -88,7 +91,8 @@
   height: 44px;
   width: auto;
   display: block;
-  filter: drop-shadow(0 2px 6px rgba(60, 80, 30, 0.45));
+  /* Selo laranja "solto" sobre o apricot, com sombra como o logo antigo */
+  filter: drop-shadow(0 2px 6px rgba(150, 60, 0, 0.4));
 }
 
 .navLinks {
@@ -97,13 +101,13 @@
   list-style: none;
 }
 
-/* Links da navegação em BRANCO sobre o fundo verde oliva */
+/* Links da navegação em BRANCO sobre o fundo apricot */
 .navLinks a {
-  font-weight: 700;
+  font-weight: 800;
   position: relative;
   padding: 4px 0;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(60, 80, 30, 0.35);
+  text-shadow: 0 1px 2px rgba(150, 60, 0, 0.55), 0 0 8px rgba(150, 60, 0, 0.25);
 }
 
 .navLinks a::after {
@@ -113,7 +117,7 @@
   bottom: -4px;
   width: 0;
   height: 3px;
-  background: linear-gradient(90deg, #D6E1A4, #FCFAF2);
+  background: #ffffff;
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -123,7 +127,7 @@
 }
 
 .navLinks a:hover {
-  color: #D6E1A4;
+  color: #FFF6EE;
 }
 
 .navAcoes {
@@ -152,6 +156,7 @@
 /* Botão hambúrguer — só aparece no celular */
 .navToggle {
   display: none;
+  filter: drop-shadow(0 1px 2px rgba(150, 60, 0, 0.45));
   width: 42px;
   height: 42px;
   border-radius: 12px;
@@ -1344,8 +1349,8 @@
     flex-direction: column;
     gap: 0;
     padding: 6px 22px 16px;
-    background: linear-gradient(135deg, #7E9852 0%, #9BB568 100%);
-    box-shadow: 0 12px 24px rgba(60, 80, 30, 0.3);
+    background: linear-gradient(135deg, var(--apricot) 0%, var(--apricot-2) 100%);
+    box-shadow: 0 12px 24px rgba(150, 70, 20, 0.25);
   }
 
   .navLinksAberto {
