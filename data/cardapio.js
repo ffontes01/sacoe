@@ -10,12 +10,6 @@
 // titulo: (opcional) como a linha aparece por extenso. Se não tiver,
 //         o site usa "Linha " + nome.
 //
-// Cores de cada linha (marca E):
-//   cor      → cor da linha (faixas, botões, selos)
-//   corClara → fundo clarinho dos cards
-//   corTexto → versão escura da cor, para TEXTO em fundo branco
-//   corSobre → cor da letra em cima da "cor" (botões e selos)
-//
 // Cada sabor tem:
 //   cor     → cor do sacolé desenhado
 //   textura → detalhe por cima: 'sementes', 'pontos', 'granulado',
@@ -29,10 +23,8 @@ export const LINHAS = [
     nome: 'Raiz',
     slogan: 'Os clássicos com gosto de infância.',
     preco: 6,
-    cor: '#FFC23D',
-    corClara: '#FFF3D6',
-    corTexto: '#8A5A00',
-    corSobre: '#4A1B6B',
+    cor: '#C17A2C',
+    corClara: '#FBEBD5',
     sabores: [
       { nome: 'Abacate', descricao: 'Sacolé de abacate, cremoso e nutritivo.', cor: '#B9D36E', textura: null },
       { nome: 'Paçoca', descricao: 'Sacolé de paçoca, feito de amendoim.', cor: '#DDB47F', textura: 'pontos', cor2: '#A7743F' },
@@ -49,10 +41,8 @@ export const LINHAS = [
     selo: 'Assinatura',
     slogan: 'A linha da casa: tudo com Nutella.',
     preco: 8,
-    cor: '#4A1B6B',
-    corClara: '#F1E8F7',
-    corTexto: '#4A1B6B',
-    corSobre: '#FFFFFF',
+    cor: '#7E9852',
+    corClara: '#EEF3DC',
     sabores: [
       { nome: 'Ninho com Nutella', descricao: 'Base de Ninho com cobertura de Nutella.', cor: '#FBF3E4', textura: 'calda', cor2: '#5A3220' },
       { nome: 'Maracujá com Nutella', descricao: 'Mousse de maracujá com cobertura de Nutella.', cor: '#F8D965', textura: 'calda', cor2: '#5A3220' },
@@ -64,10 +54,8 @@ export const LINHAS = [
     nome: 'Reserva',
     slogan: 'Sabores especiais pra quem quer ir além.',
     preco: 8,
-    cor: '#B23A6E',
-    corClara: '#F9E4EC',
-    corTexto: '#A3335F',
-    corSobre: '#FFFFFF',
+    cor: '#A63D52',
+    corClara: '#F8E3E7',
     sabores: [
       { nome: 'Romeu e Julieta', descricao: 'Massa sabor queijo com micropedaços de queijo + calda de goiabada.', cor: '#FAF0D7', textura: 'calda', cor2: '#B8303F' },
       { nome: 'Tablô', descricao: 'Cobertura de Galak com farinha de amendoim, massa leve de creme e recheio de chocolate.', cor: '#F4E8D0', textura: 'pontos', cor2: '#B98A55' },
@@ -80,10 +68,8 @@ export const LINHAS = [
     titulo: 'Linha da Fruta',
     slogan: 'Refrescantes, pra matar a sede no sol.',
     preco: 5,
-    cor: '#3FD0A8',
-    corClara: '#DDF7EF',
-    corTexto: '#0F7A5E',
-    corSobre: '#4A1B6B',
+    cor: '#178FA8',
+    corClara: '#DDF3F7',
     sabores: [
       { nome: 'Açaí', descricao: 'Sorbet de açaí com morango batido com guaraná.', cor: '#5B2A5E', textura: null },
       { nome: 'Manga', descricao: 'Sorbet de manga natural.', cor: '#FFB238', textura: null },

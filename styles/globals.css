@@ -1,35 +1,36 @@
 /* =========================================================
    Olé Sacolé — Estilos globais
-   Marca E: laranja vivo + letra branca, roxo de apoio, creme e pêssego
+   Tema: Sol & Mar | Paleta: laranja + azul
    ========================================================= */
 
 :root {
-  /* Cores da marca */
-  --laranja: #ff7e00;        /* laranja vivo (fundo da marca) */
-  --laranja-2: #ff8a14;      /* segunda parada do degradê */
-  --laranja-texto: #c2410c;  /* laranja escuro para TEXTO sobre fundo claro */
-  --pessego: #ffdfc4;        /* cor do "Olé" e do "Geladinho Artesanal" */
-  --pessego-claro: #ffefe2;
-  --creme: #fff6ee;          /* fundo claro */
-  --roxo: #4a1b6b;           /* apoio: títulos, botões e texto sobre o laranja */
-  --roxo-medio: #5e2585;
-  --roxo-escuro: #33124a;
+  /* Cores principais */
+  --laranja-sol: #ff8c1a;
+  --laranja-vivo: #ff6b00;
+  --laranja-claro: #ffb866;
+  --amarelo-sol: #ffd54a;
 
-  /* Praia do rodapé */
+  --azul-mar: #0077b6;
+  --azul-profundo: #023e8a;
+  --azul-ceu: #90e0ef;
+  --azul-claro: #caf0f8;
+
   --areia: #f7e1a0;
   --areia-escura: #e6c878;
   --espuma: #ffffff;
 
-  --texto-escuro: #3a1f4d;
-  --texto-claro: #fff6ee;
+  --texto-escuro: #1b2a4a;
+  --texto-claro: #fff8ee;
 
-  /* Tipografia: Ubuntu como no logo, Nunito no texto corrido */
-  --fonte-titulo: 'Ubuntu', 'Trebuchet MS', system-ui, sans-serif;
+  --verde-oliva: #b1d569;
+
+  /* Tipografia */
+  --fonte-titulo: 'Fredoka', 'Baloo 2', 'Comic Sans MS', system-ui, sans-serif;
   --fonte-corpo: 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
 
   /* Sombra padrão */
-  --sombra-card: 0 10px 30px rgba(74, 27, 107, 0.14);
-  --sombra-hover: 0 18px 45px rgba(255, 126, 0, 0.35);
+  --sombra-card: 0 10px 30px rgba(2, 62, 138, 0.18);
+  --sombra-hover: 0 18px 45px rgba(255, 107, 0, 0.35);
 }
 
 /* Reset básico */
@@ -49,7 +50,7 @@ html {
 body {
   font-family: var(--fonte-corpo);
   color: var(--texto-escuro);
-  background: var(--creme);
+  background: linear-gradient(180deg, var(--azul-claro) 0%, var(--azul-ceu) 100%);
   line-height: 1.6;
   overflow-x: hidden;
   min-height: 100vh;
@@ -93,22 +94,22 @@ button {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--pessego-claro);
+  background: var(--azul-claro);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--laranja), var(--roxo));
+  background: linear-gradient(180deg, var(--verde-oliva), var(--azul-mar));
   border-radius: 999px;
 }
 
 /* Seleção */
 ::selection {
-  background: var(--roxo);
+  background: var(--laranja-sol);
   color: #fff;
 }
 
 /* Contorno visível ao navegar pelo teclado */
 :focus-visible {
-  outline: 3px solid var(--roxo);
+  outline: 3px solid var(--amarelo-sol);
   outline-offset: 3px;
   border-radius: 10px;
 }

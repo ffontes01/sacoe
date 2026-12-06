@@ -29,12 +29,7 @@ import { montarMensagem, plural, usePedido } from '../lib/pedido';
 // ============================================
 
 function varsLinha(linha) {
-  return {
-    '--cor-linha': linha.cor,
-    '--cor-linha-clara': linha.corClara,
-    '--cor-linha-texto': linha.corTexto,
-    '--cor-linha-sobre': linha.corSobre,
-  };
+  return { '--cor-linha': linha.cor, '--cor-linha-clara': linha.corClara };
 }
 
 export default function PaginaPedido() {

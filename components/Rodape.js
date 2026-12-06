@@ -32,7 +32,7 @@ export default function Rodape() {
       <footer className={styles.footer}>
         <div className={styles.footerConteudo}>
           <div className={styles.footerColuna}>
-            <img src="/marca.svg" alt="Olé Sacolé, geladinho artesanal" className={styles.footerLogoImg} />
+            <img src="/logo.svg" alt="Olé Sacolé" className={styles.footerLogoImg} />
             <p>O sabor do verão, direto pra você!</p>
           </div>
           <div className={styles.footerColuna}>
