@@ -88,11 +88,11 @@
 /* Logo em SVG — altura fixa para casar com a navbar.
    Ajuste 'height' se quiser logo maior/menor. */
 .logoImg {
-  height: 40px;
+  height: 44px;
   width: auto;
   display: block;
-  /* Sombra quente para o logo claro se destacar do apricot */
-  filter: drop-shadow(0 1px 2px rgba(150, 60, 0, 0.55)) drop-shadow(0 2px 8px rgba(150, 60, 0, 0.3));
+  /* Selo laranja "solto" sobre o apricot, com sombra como o logo antigo */
+  filter: drop-shadow(0 2px 6px rgba(150, 60, 0, 0.4));
 }
 
 .navLinks {
