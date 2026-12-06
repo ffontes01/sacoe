@@ -22,13 +22,13 @@
     transform: scale(1);
     box-shadow:
       0 0 80px rgba(255, 213, 74, 0.7),
-      0 0 160px rgba(255, 140, 26, 0.45);
+      0 0 160px rgba(255, 138, 20, 0.45);
   }
   50% {
     transform: scale(1.06);
     box-shadow:
       0 0 110px rgba(255, 213, 74, 0.9),
-      0 0 220px rgba(255, 140, 26, 0.65);
+      0 0 220px rgba(255, 138, 20, 0.65);
   }
 }
 
@@ -48,18 +48,8 @@
   overflow-x: clip;
   --verde-whats: #168a46;
   --vermelho-ifood: #d91c2a;
-  /* Gradiente azul ~20% mais claro (cada parada misturada com 20% de branco)
-     em relação à paleta original navy → mar. */
-  background: linear-gradient(180deg,
-    #346182 0%,
-    #346d96 12%,
-    #34729e 22%,
-    #558cac 35%,
-    #6ba5bf 50%,
-    #81b7ce 62%,
-    #33abd2 78%,
-    #3392c5 90%,
-    #3565a1 100%);
+  /* Marca E: fundo creme (o mar do rodapé nasce dele, sem linha reta) */
+  background: var(--creme);
 }
 
 /* =========== NAVBAR =========== */
@@ -71,9 +61,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 32px;
-  /* Verde oliva — mesmas paradas e direção (diagonal) do gradiente do logo. */
-  background: linear-gradient(135deg, #7E9852 0%, #9BB568 100%);
-  box-shadow: 0 4px 20px rgba(60, 80, 30, 0.35);
+  /* Laranja da marca E, na mesma diagonal do selo do logo */
+  background: linear-gradient(135deg, var(--laranja) 0%, var(--laranja-2) 100%);
+  box-shadow: 0 4px 20px rgba(150, 60, 0, 0.35);
 }
 
 .logo {
@@ -85,10 +75,10 @@
 /* Logo em SVG — altura fixa para casar com a navbar.
    Ajuste 'height' se quiser logo maior/menor. */
 .logoImg {
-  height: 44px;
+  height: 40px;
   width: auto;
   display: block;
-  filter: drop-shadow(0 2px 6px rgba(60, 80, 30, 0.45));
+  filter: drop-shadow(0 2px 6px rgba(150, 60, 0, 0.45));
 }
 
 .navLinks {
@@ -97,13 +87,12 @@
   list-style: none;
 }
 
-/* Links da navegação em BRANCO sobre o fundo verde oliva */
+/* Links da navegação em roxo sobre o laranja (branco não dá leitura) */
 .navLinks a {
-  font-weight: 700;
+  font-weight: 800;
   position: relative;
   padding: 4px 0;
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(60, 80, 30, 0.35);
+  color: var(--roxo);
 }
 
 .navLinks a::after {
@@ -113,7 +102,7 @@
   bottom: -4px;
   width: 0;
   height: 3px;
-  background: linear-gradient(90deg, #D6E1A4, #FCFAF2);
+  background: var(--roxo);
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -123,7 +112,7 @@
 }
 
 .navLinks a:hover {
-  color: #D6E1A4;
+  color: var(--roxo-escuro);
 }
 
 .navAcoes {
@@ -132,15 +121,15 @@
   gap: 10px;
 }
 
-/* Botão "Pedir agora" em creme, mesma cor do texto do logo */
+/* Botão "Monte seu pedido" em creme com letra roxa */
 .navPedir {
   padding: 9px 20px;
   border-radius: 999px;
-  background: #FCFAF2;
-  color: #5c7533;
+  background: var(--creme);
+  color: var(--roxo);
   font-weight: 800;
   font-size: 0.95rem;
-  box-shadow: 0 4px 12px rgba(60, 80, 30, 0.3);
+  box-shadow: 0 4px 12px rgba(150, 60, 0, 0.3);
   white-space: nowrap;
 }
 
@@ -155,8 +144,8 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.16);
+  color: var(--roxo);
+  background: rgba(255, 255, 255, 0.3);
   align-items: center;
   justify-content: center;
 }
@@ -170,6 +159,20 @@
   justify-content: center;
   padding: 80px 24px 160px;
   overflow: hidden;
+  background: linear-gradient(165deg, var(--laranja) 0%, var(--laranja-2) 60%, #ff9a2e 100%);
+}
+
+/* Onda creme fechando o laranja do topo */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 90px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 90' preserveAspectRatio='none'><path d='M0,48 C200,90 400,10 600,44 C800,78 1000,18 1200,46 L1200,90 L0,90 Z' fill='%23fff6ee'/></svg>") center bottom / 100% 100% no-repeat;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* Container compacto: raios só aparecem perto do canto,
@@ -199,9 +202,9 @@
   height: 100%;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(255, 243, 160, 0.5) 0%,
-    rgba(255, 213, 74, 0.3) 22%,
-    rgba(255, 140, 26, 0.12) 40%,
+    rgba(255, 246, 238, 0.55) 0%,
+    rgba(255, 223, 196, 0.35) 22%,
+    rgba(255, 223, 196, 0.12) 40%,
     transparent 60%
   );
   border-radius: 50%;
@@ -218,7 +221,7 @@
   border-radius: 50%;
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(255, 223, 100, 0.75) 0deg 4deg,
+    rgba(255, 246, 238, 0.7) 0deg 4deg,
     transparent 4deg 24deg
   );
   /* Máscara mais apertada: raios só visíveis no centro, somem perto da borda */
@@ -239,27 +242,24 @@
 .heroTitulo {
   font-size: clamp(2.6rem, 7vw, 5.2rem);
   color: #fff;
-  text-shadow: 0 4px 20px rgba(2, 62, 138, 0.35), 0 2px 0 var(--laranja-vivo);
+  /* Sombra roxa "de adesivo": dá leitura ao branco sobre o laranja */
+  text-shadow: 0 3px 0 var(--roxo), 0 8px 24px rgba(74, 27, 107, 0.3);
   margin-bottom: 18px;
 }
 
+/* Destaque em pêssego, como o "Olé" do logo */
 .heroTitulo span {
   display: inline-block;
-  background: linear-gradient(180deg, var(--amarelo-sol), var(--laranja-vivo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
+  color: var(--pessego);
   transform: rotate(-3deg);
 }
 
 .heroSubtitulo {
   font-size: clamp(1.05rem, 2.2vw, 1.35rem);
-  color: #fff;
-  font-weight: 600;
+  color: var(--roxo);
+  font-weight: 700;
   max-width: 580px;
   margin: 0 auto 36px;
-  text-shadow: 0 2px 12px rgba(2, 62, 138, 0.35);
 }
 
 .botoesHero {
@@ -282,34 +282,33 @@
 }
 
 .btnPrimario {
-  background: linear-gradient(135deg, var(--laranja-sol), var(--laranja-vivo));
+  background: var(--roxo);
   color: #fff;
-  box-shadow: 0 10px 25px rgba(255, 107, 0, 0.45);
+  box-shadow: 0 10px 25px rgba(74, 27, 107, 0.35);
 }
 
 .btnPrimario:hover {
   transform: translateY(-4px) scale(1.04);
-  box-shadow: 0 15px 35px rgba(255, 107, 0, 0.6);
+  background: var(--roxo-medio);
+  box-shadow: 0 15px 35px rgba(74, 27, 107, 0.45);
 }
 
 .btnSecundario {
-  background: #fff;
-  color: var(--azul-mar);
-  box-shadow: 0 10px 25px rgba(2, 62, 138, 0.2);
+  background: var(--creme);
+  color: var(--roxo);
+  box-shadow: 0 10px 25px rgba(74, 27, 107, 0.2);
 }
 
 .btnSecundario:hover {
   transform: translateY(-4px) scale(1.04);
-  background: var(--azul-claro);
+  background: #fff;
 }
 
 .heroCanais {
   margin-top: 26px;
-  color: #fff;
-  font-weight: 700;
+  color: var(--roxo);
+  font-weight: 800;
   letter-spacing: 0.5px;
-  opacity: 0.92;
-  text-shadow: 0 2px 10px rgba(2, 62, 138, 0.35);
 }
 
 /* Nuvens decorativas */
@@ -318,7 +317,7 @@
   background: #fff;
   border-radius: 999px;
   opacity: 0.85;
-  filter: drop-shadow(0 4px 8px rgba(2, 62, 138, 0.1));
+  filter: drop-shadow(0 4px 8px rgba(74, 27, 107, 0.1));
   z-index: 1;
 }
 
@@ -364,12 +363,12 @@
   font-size: clamp(2rem, 4.5vw, 3rem);
   text-align: center;
   margin-bottom: 14px;
-  color: var(--azul-profundo);
+  color: var(--roxo);
 }
 
-/* Destaque na MESMA cor do título — azul-profundo único */
+/* Destaque na MESMA cor do título — roxo único */
 .secaoTitulo span {
-  color: var(--azul-profundo);
+  color: var(--roxo);
 }
 
 .secaoSubtitulo {
@@ -417,15 +416,12 @@
   font-family: var(--fonte-titulo);
   font-size: 2.6rem;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--laranja-sol), var(--laranja-vivo));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--laranja-texto);
 }
 
 .statLabel {
   font-size: 0.9rem;
-  color: var(--azul-profundo);
+  color: var(--roxo);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -451,14 +447,14 @@
   background: radial-gradient(
     circle at 30% 30%,
     #ffffff 0%,
-    #e6f7fb 18%,
-    var(--azul-claro) 45%,
-    var(--azul-ceu) 75%,
-    #48cae4 100%
+    #FFF1E4 18%,
+    var(--pessego-claro) 45%,
+    var(--pessego) 75%,
+    var(--laranja-2) 100%
   );
   box-shadow:
-    0 25px 60px rgba(0, 119, 182, 0.35),
-    inset 0 -10px 30px rgba(0, 119, 182, 0.18);
+    0 25px 60px rgba(255, 126, 0, 0.35),
+    inset 0 -10px 30px rgba(255, 126, 0, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -478,7 +474,7 @@
   /* Descido 80px em relação ao posicionamento anterior (era -100px) */
   top: -20px;
   pointer-events: none;
-  filter: drop-shadow(0 8px 16px rgba(0, 60, 110, 0.25));
+  filter: drop-shadow(0 8px 16px rgba(120, 50, 0, 0.25));
   /* Corte ajustado para 38% — base alinhada com as linhas-guia
      que o usuário marcou (logo acima da curva inferior da bola). */
   clip-path: inset(0 0 20% 0);
@@ -494,7 +490,7 @@
 
 /* =========== NOSSAS LINHAS =========== */
 .linhasSecao {
-  background: linear-gradient(180deg, transparent, rgba(202, 240, 248, 0.6), transparent);
+  background: linear-gradient(180deg, transparent, rgba(255, 223, 196, 0.5), transparent);
 }
 
 .linhasGrid {
@@ -517,7 +513,7 @@
 
 .linhaCard:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 45px rgba(2, 62, 138, 0.25);
+  box-shadow: 0 20px 45px rgba(74, 27, 107, 0.25);
 }
 
 /* "Leque" com 3 sacolés da linha */
@@ -565,12 +561,12 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--cor-linha);
+  color: var(--cor-linha-texto);
 }
 
 .linhaNome {
   font-size: 2rem;
-  color: var(--azul-profundo);
+  color: var(--roxo);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -586,7 +582,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--cor-linha);
-  color: #fff;
+  color: var(--cor-linha-sobre);
   letter-spacing: 1px;
 }
 
@@ -600,7 +596,7 @@
 
 .linhaVer {
   font-weight: 800;
-  color: var(--cor-linha);
+  color: var(--cor-linha-texto);
 }
 
 /* =========== CARDÁPIO =========== */
@@ -623,7 +619,7 @@
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgba(2, 62, 138, 0.18);
+  box-shadow: 0 8px 24px rgba(74, 27, 107, 0.18);
 }
 
 .filtroBtn {
@@ -631,18 +627,18 @@
   border-radius: 999px;
   font-weight: 800;
   font-size: 0.98rem;
-  color: var(--azul-profundo);
+  color: var(--roxo);
   white-space: nowrap;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .filtroBtn:hover {
-  background: var(--cor-linha-clara, var(--azul-claro));
+  background: var(--cor-linha-clara, var(--pessego-claro));
 }
 
 .filtroBtn[aria-pressed='true'] {
-  background: var(--cor-linha, var(--azul-mar));
-  color: #fff;
+  background: var(--cor-linha, var(--roxo));
+  color: var(--cor-linha-sobre, #fff);
 }
 
 .linhaBloco {
@@ -669,7 +665,7 @@
   align-items: center;
   gap: 10px;
   font-size: 1.8rem;
-  color: var(--cor-linha);
+  color: var(--cor-linha-texto);
 }
 
 .linhaBlocoSlogan {
@@ -683,7 +679,7 @@
   font-family: var(--fonte-titulo);
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--laranja-vivo);
+  color: var(--laranja-texto);
   background: var(--cor-linha-clara);
   padding: 4px 16px;
   border-radius: 999px;
@@ -709,14 +705,14 @@
   background: #fff;
   border-radius: 24px;
   overflow: hidden;
-  border: 2px solid rgba(2, 62, 138, 0.06);
-  box-shadow: 0 6px 18px rgba(2, 62, 138, 0.1);
+  border: 2px solid rgba(74, 27, 107, 0.06);
+  box-shadow: 0 6px 18px rgba(74, 27, 107, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .saborCard:hover {
   transform: translateY(-5px);
-  box-shadow: 0 14px 32px rgba(2, 62, 138, 0.18);
+  box-shadow: 0 14px 32px rgba(74, 27, 107, 0.18);
 }
 
 .saborCardAtivo {
@@ -755,7 +751,7 @@
   padding: 0 8px;
   border-radius: 999px;
   background: var(--cor-linha);
-  color: #fff;
+  color: var(--cor-linha-sobre);
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 1.05rem;
@@ -776,7 +772,7 @@
 .saborNome {
   font-family: var(--fonte-titulo);
   font-size: 1.2rem;
-  color: var(--azul-profundo);
+  color: var(--roxo);
   margin-bottom: 4px;
 }
 
@@ -797,7 +793,7 @@
   padding: 10px 14px;
   border-radius: 999px;
   background: var(--cor-linha);
-  color: #fff;
+  color: var(--cor-linha-sobre);
   font-weight: 800;
   font-size: 0.95rem;
   transition: transform 0.2s ease, filter 0.2s ease;
@@ -822,7 +818,7 @@
   height: 38px;
   border-radius: 50%;
   background: #fff;
-  color: var(--cor-linha);
+  color: var(--cor-linha-texto);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -838,7 +834,7 @@
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 1.25rem;
-  color: var(--azul-profundo);
+  color: var(--roxo);
 }
 
 /* =========== COMO PEDIR =========== */
@@ -856,7 +852,7 @@
 }
 
 .passoCard {
-  background: linear-gradient(180deg, #fff, var(--azul-claro));
+  background: linear-gradient(180deg, #fff, var(--pessego-claro));
   border-radius: 24px;
   padding: 36px 26px;
   text-align: center;
@@ -877,7 +873,7 @@
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--laranja-sol), var(--laranja-vivo));
+  background: var(--roxo);
   color: #fff;
   display: flex;
   align-items: center;
@@ -885,7 +881,7 @@
   font-family: var(--fonte-titulo);
   font-size: 1.4rem;
   font-weight: 800;
-  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.4);
+  box-shadow: 0 0 0 4px var(--laranja), 0 6px 18px rgba(74, 27, 107, 0.35);
 }
 
 .passoIcone {
@@ -896,7 +892,7 @@
 .passoTitulo {
   font-family: var(--fonte-titulo);
   font-size: 1.25rem;
-  color: var(--azul-profundo);
+  color: var(--roxo);
   margin-bottom: 8px;
 }
 
@@ -927,7 +923,7 @@
   padding: 14px 26px;
   border-radius: 999px;
   background: #fff;
-  color: var(--azul-profundo);
+  color: var(--roxo);
   font-weight: 800;
   box-shadow: var(--sombra-card);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -935,7 +931,7 @@
 
 .redeBtn:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(2, 62, 138, 0.28);
+  box-shadow: 0 14px 30px rgba(74, 27, 107, 0.28);
 }
 
 .redeWhats {
@@ -952,8 +948,8 @@
   background: rgba(255, 255, 255, 0.7);
   border-radius: 999px;
   font-weight: 700;
-  color: var(--azul-profundo);
-  border: 2px dashed var(--laranja-sol);
+  color: var(--roxo);
+  border: 2px dashed var(--laranja-2);
 }
 
 /* =========== CANAIS DE VENDA =========== */
@@ -981,7 +977,7 @@
 
 .canalCard h3 {
   font-size: 1.5rem;
-  color: var(--azul-profundo);
+  color: var(--roxo);
 }
 
 .canalCard p {
@@ -1042,7 +1038,7 @@
 .canalPraia {
   justify-content: center;
   background:
-    linear-gradient(180deg, rgba(2, 62, 138, 0.5), rgba(2, 62, 138, 0.78)),
+    linear-gradient(180deg, rgba(74, 27, 107, 0.5), rgba(74, 27, 107, 0.78)),
     url('/fotos/praia-morango.webp') center / cover no-repeat;
 }
 
@@ -1152,7 +1148,7 @@
 
 .footerColuna h4 {
   font-family: var(--fonte-titulo);
-  color: var(--laranja-vivo);
+  color: var(--laranja-texto);
   margin-bottom: 14px;
   font-size: 1.2rem;
 }
@@ -1166,17 +1162,17 @@
 }
 
 .footerColuna a:hover {
-  color: var(--laranja-vivo);
+  color: var(--laranja-texto);
   transform: translateX(4px);
 }
 
 .footerLogoImg {
-  height: 64px;
+  height: 120px;
   width: auto;
   display: block;
   margin-bottom: 14px;
   /* Sombra suave para a logo "encostar" na areia sem ficar dura */
-  filter: drop-shadow(0 4px 10px rgba(60, 80, 30, 0.25));
+  filter: drop-shadow(0 6px 14px rgba(150, 60, 0, 0.25));
 }
 
 .copyright {
@@ -1208,11 +1204,11 @@
   gap: 10px;
   padding: 10px 10px 10px 22px;
   border-radius: 999px;
-  background: rgba(27, 42, 74, 0.95);
+  background: rgba(74, 27, 107, 0.95);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #fff;
-  box-shadow: 0 16px 40px rgba(2, 30, 70, 0.45);
+  box-shadow: 0 16px 40px rgba(46, 16, 66, 0.45);
   animation: subirBarra 0.35s ease-out;
 }
 
@@ -1344,8 +1340,8 @@
     flex-direction: column;
     gap: 0;
     padding: 6px 22px 16px;
-    background: linear-gradient(135deg, #7E9852 0%, #9BB568 100%);
-    box-shadow: 0 12px 24px rgba(60, 80, 30, 0.3);
+    background: linear-gradient(135deg, var(--laranja) 0%, var(--laranja-2) 100%);
+    box-shadow: 0 12px 24px rgba(150, 60, 0, 0.3);
   }
 
   .navLinksAberto {
@@ -1357,7 +1353,7 @@
     display: block;
     padding: 13px 2px;
     font-size: 1.05rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    border-bottom: 1px solid rgba(74, 27, 107, 0.18);
   }
 
   .navLinks li:last-child a {
@@ -1432,7 +1428,7 @@
   .footerLogoImg {
     margin-left: auto;
     margin-right: auto;
-    height: 56px;
+    height: 104px;
   }
 
   .solContainer { width: 220px; height: 220px; top: -120px; left: -120px; }
@@ -1494,12 +1490,12 @@
 /* Botão da navbar quando já estamos na página de pedido */
 .navPedirAtual {
   background: transparent;
-  color: #fff;
-  box-shadow: inset 0 0 0 2px #FCFAF2;
+  color: var(--roxo);
+  box-shadow: inset 0 0 0 2px var(--roxo);
 }
 
 .navPedirAtual:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 /* Item "Monte seu pedido" que só aparece dentro do menu do celular */
@@ -1517,18 +1513,18 @@
     text-align: center;
     border-bottom: none;
     border-radius: 999px;
-    background: #FCFAF2;
-    color: #5c7533;
+    background: var(--creme);
+    color: var(--roxo);
     text-shadow: none;
   }
 }
 
 /* Link dentro de texto corrido */
 .linkTexto {
-  color: var(--azul-profundo);
+  color: var(--roxo);
   font-weight: 800;
   text-decoration: underline;
-  text-decoration-color: var(--laranja-sol);
+  text-decoration-color: var(--laranja-2);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
@@ -1553,7 +1549,7 @@
   padding: 4px 12px;
   border-radius: 999px;
   background: #fff;
-  color: var(--laranja-vivo);
+  color: var(--laranja-texto);
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 1.05rem;

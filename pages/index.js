@@ -42,7 +42,12 @@ const PASSOS = [
 ];
 
 function varsLinha(linha) {
-  return { '--cor-linha': linha.cor, '--cor-linha-clara': linha.corClara };
+  return {
+    '--cor-linha': linha.cor,
+    '--cor-linha-clara': linha.corClara,
+    '--cor-linha-texto': linha.corTexto,
+    '--cor-linha-sobre': linha.corSobre,
+  };
 }
 
 export default function Home() {
